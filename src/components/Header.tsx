@@ -15,10 +15,10 @@ export default function Header({ brand, links }: { brand: string; links: { href:
   }, []);
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
   return (
-    <header className={`hdr ${solid && !open ? 'solid' : ''}`}>
+    <header className={`hdr ${(solid || path !== '/') && !open ? (solid ? 'solid' : 'ink') : ''}`}>
       <Link href="/" className="logo" style={open ? { position: 'relative', zIndex: 70, color: '#fff' } : undefined}>{brand}</Link>
       <nav className={`nav ${open ? 'open' : ''}`}>
-        {links.map((l) => <Link key={l.href} href={l.href} className={path === l.href ? 'on' : ''}>{l.label}</Link>)}
+        {links.map((l, i) => <Link key={l.href} href={l.href} className={path === l.href ? 'on' : ''}><span>{String(i + 1).padStart(2, '0')}</span>{l.label}</Link>)}
       </nav>
       <button className={`burger ${open ? 'x' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Cerrar' : 'Menú'}</button>
     </header>

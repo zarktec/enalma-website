@@ -12,12 +12,11 @@ export default async function Shell({ children, light }: { children: React.React
   return (
     <>
       <Header brand={s.brand} links={links} />
-      <main style={light ? { paddingTop: 84 } : undefined}>{children}</main>
+      <main >{children}</main>
       <footer className="ftr">
-        <div className="logo">{s.brand}</div>
-        <p style={{ marginTop: '.8rem', opacity: .7 }}>{s.footerText}</p>
-        <div className="cols eyebrow">
-          <div>{links.map((l) => <Link key={l.href} href={l.href} style={{ marginBottom: 6 }}>{l.label}</Link>)}</div>
+        <div className="wm" aria-label={s.brand}>{s.brand}</div>
+        <div className="cols label">
+          <div><div style={{ opacity: .6, marginBottom: 8 }}>{s.footerText}</div>{links.map((l) => <Link key={l.href} href={l.href} style={{ marginBottom: 6 }}>{l.label}</Link>)}</div>
           <div>
             <Link href="/contacto">Contacto</Link>
             {s.instagram && <a href={s.instagram} target="_blank" rel="noopener">Instagram</a>}
@@ -25,7 +24,7 @@ export default async function Shell({ children, light }: { children: React.React
             {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
           </div>
         </div>
-        <small>© {new Date().getFullYear()} {s.brand}</small>
+        <small><span>{s.brand} / {s.brandKicker}</span><span>© {new Date().getFullYear()}</span></small>
       </footer>
     </>
   );

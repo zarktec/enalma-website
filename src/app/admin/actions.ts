@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, endSession, requireAdmin, startSession } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { slugify } from '@/lib/content';
+import { ITEMS_SEED, SETTINGS_SEED } from '@/lib/seed';
 import { RESOURCES, SETTINGS_FORMS, type Field } from '@/lib/resources';
 
 function parse(fields: Field[], f: FormData) {
@@ -68,4 +69,36 @@ export async function deleteInquiry(id: number) {
   await requireAdmin();
   await q(`DELETE FROM inquiries WHERE id=$1`, [id]);
   revalidatePath('/admin/mensajes');
+}
+
+// Aplica el contenido del manual de marca sobre el existente. Conserva las imágenes ya cargadas.
+const IMG = /image|cover|ogImage/i;
+function keepImages(seed: any, old: any): any {
+  if (Array.isArray(seed)) return seed.map((x, i) => keepImages(x, Array.isArray(old) ? old[i] : undefined));
+  if (seed && typeof seed === 'object') {
+    const out: Record<string, any> = {};
+    for (const k of Object.keys(seed)) out[k] = IMG.test(k) && old?.[k] ? old[k] : keepImages(seed[k], old?.[k]);
+    return out;
+  }
+  return seed;
+}
+export async function applyBrandSeed() {
+  await requireAdmin();
+  for (const [key, val] of Object.entries(SETTINGS_SEED)) {
+    const cur = await q<{ value: any }>(`SELECT value FROM settings WHERE key=$1`, [key]);
+    const merged = keepImages(val, cur[0]?.value);
+    // Campos que el cliente tenga y el manual no defina se conservan
+    const final = { ...(cur[0]?.value ?? {}), ...merged };
+    await q(`INSERT INTO settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=$2`, [key, JSON.stringify(final)]);
+  }
+  for (const [type, list] of Object.entries(ITEMS_SEED)) {
+    for (const it of list) {
+      const cur = await q<{ data: any }>(`SELECT data FROM items WHERE type=$1 AND slug=$2`, [type, it.slug]);
+      const data = keepImages(it.data, cur[0]?.data);
+      if (cur.length) await q(`UPDATE items SET data=$3 WHERE type=$1 AND slug=$2`, [type, it.slug, JSON.stringify({ ...cur[0].data, ...data })]);
+      else await q(`INSERT INTO items (type,slug,position,data) VALUES ($1,$2,$3,$4)`, [type, it.slug, it.position, JSON.stringify(data)]);
+    }
+  }
+  bust();
+  redirect('/admin?applied=1');
 }

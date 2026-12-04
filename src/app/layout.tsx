@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/cormorant-garamond/300.css';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/300-italic.css';
-import '@fontsource/jost/300.css';
-import '@fontsource/jost/400.css';
+import '@fontsource/bodoni-moda/400.css';
+import '@fontsource/bodoni-moda/400-italic.css';
+import '@fontsource/bodoni-moda/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
 import './globals.css';
 import { getSetting } from '@/lib/content';
 
 export const dynamic = 'force-dynamic';
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#151311' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#161616' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSetting('site');
@@ -18,10 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const s = await getSetting('site');
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body data-tone={s.photoTone || 'desaturado'}>{children}</body>
     </html>
   );
 }
