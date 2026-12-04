@@ -19,7 +19,7 @@ export default async function List({ params }: { params: Promise<{ res: string }
             <tr key={it.id}>
               <td style={{ width: 70 }}>{img && <img className="thumb" src={img} alt="" />}</td>
               <td><b>{it.data.title}</b><br /><span className="tag">{it.published ? 'Publicado' : 'Borrador'}</span> <span className="tag">orden {it.position}</span></td>
-              <td style={{ textAlign: 'right' }}>{it.id > 0 && <Link className="bt ghost" href={`/admin/${res}/${it.id}`}>Editar</Link>}</td>
+              <td style={{ textAlign: 'right' }}>{it.id > 0 ? <Link className="bt ghost" href={`/admin/${res}/${it.id}`}>Editar</Link> : <span className="tag">Solo lectura (sin BD)</span>}</td>
             </tr>
           );
         })}

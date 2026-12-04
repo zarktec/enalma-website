@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
 import { logout } from '../actions';
+import { hasDb } from '@/lib/db';
 import { RESOURCES, SETTINGS_FORMS } from '@/lib/resources';
 
 export const metadata = { title: 'Backoffice Enalma', robots: { index: false, follow: false } };
@@ -19,7 +20,15 @@ export default async function Panel({ children }: { children: React.ReactNode })
         <a href="/" target="_blank">Ver sitio ↗</a>
         <form action={logout}><button>Salir</button></form>
       </aside>
-      <main>{children}</main>
+      <main>
+        {!hasDb() && (
+          <div className="box" style={{ borderColor: 'crimson', background: '#fff3f3' }}>
+            <b>Base de datos no conectada.</b> Estás viendo contenido de ejemplo, que no se puede editar ni guardar.
+            Conecta Neon Postgres en Vercel → Storage y vuelve a desplegar.
+          </div>
+        )}
+        {children}
+      </main>
     </div>
   );
 }
