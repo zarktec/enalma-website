@@ -25,7 +25,6 @@ export const SETTINGS_FORMS: Record<string, { title: string; fields: Field[] }> 
     title: 'Sitio y contacto',
     fields: [
       { name: 'brand', label: 'Nombre de marca', type: 'text' },
-      { name: 'brandKicker', label: 'Cabecera editorial (ej. Editorial Identity)', type: 'text' },
       { name: 'tagline', label: 'Frase de marca', type: 'text' },
       { name: 'navHome', label: 'Menú: Inicio', type: 'text' },
       { name: 'navAbout', label: 'Menú: Sobre', type: 'text' },
@@ -52,9 +51,6 @@ export const SETTINGS_FORMS: Record<string, { title: string; fields: Field[] }> 
       { name: 'ctaLabel', label: 'Botón: texto', type: 'text' },
       { name: 'ctaUrl', label: 'Botón: enlace', type: 'text' },
       { name: 'worlds', label: 'Accesos a los mundos de la marca', type: 'list', fields: worldFields },
-      { name: 'conceptTitle', label: 'Concepto: frase', type: 'text' },
-      { name: 'conceptText', label: 'Concepto: texto', type: 'textarea' },
-      { name: 'values', label: 'Valores de marca (uno por línea)', type: 'lines' },
       { name: 'quote', label: 'Frase del banner intermedio', type: 'textarea' },
       { name: 'quoteImage', label: 'Imagen del banner intermedio', type: 'image' },
     ],

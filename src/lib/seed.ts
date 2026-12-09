@@ -7,7 +7,6 @@ const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 export const SETTINGS_SEED: Record<string, Record<string, unknown>> = {
   site: {
     brand: 'ENALMA',
-    brandKicker: 'Editorial Identity',
     tagline: 'Style is personal.',
     navHome: 'Inicio',
     navAbout: 'Sobre Enalma',
@@ -45,9 +44,6 @@ export const SETTINGS_SEED: Record<string, Record<string, unknown>> = {
       { label: '02 / Experiencias', title: 'Compose with intention.', image: U('photo-1483985988355-763728e1935b'), url: '/experiences' },
       { label: '03 / Journal', title: 'Style with a point of view.', image: U('photo-1469334031218-e382a71b716b'), url: '/journal' },
     ],
-    conceptTitle: 'El estilo no se impone. Se revela.',
-    conceptText: 'ENALMA es una firma personal de asesoría de imagen. Su propósito es traducir la identidad de cada persona en decisiones de estilo conscientes y auténticas.',
-    values: ['Criterio editorial', 'Elegancia atemporal', 'Cercanía y autenticidad'],
     quote: 'Dress like yourself.',
     quoteImage: U('photo-1515886657613-9f3515b0c78f'),
   },

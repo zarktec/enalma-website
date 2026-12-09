@@ -1,5 +1,4 @@
 import Shell from '@/components/Shell';
-import PageHead from '@/components/PageHead';
 import ContactForm from '@/components/ContactForm';
 import { getSetting } from '@/lib/content';
 
@@ -7,9 +6,10 @@ export const metadata = { title: 'Contacto' };
 export default async function Contact() {
   const p = await getSetting('pages');
   return (
-    <Shell>
-      <PageHead n={6} section="Contacto" title={p.contactTitle} intro={p.contactIntro} />
-      <section className="wrap section" style={{ paddingTop: 'clamp(32px,5vw,64px)' }}>
+    <Shell light>
+      <section className="wrap section">
+        <h1>{p.contactTitle}</h1>
+        <p className="lead" style={{ margin: '1.2rem 0 3rem' }}>{p.contactIntro}</p>
         <ContactForm />
       </section>
     </Shell>
